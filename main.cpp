@@ -65,8 +65,14 @@ int main() {
             bool found = false;
             for (Book& book : books) {
                 if (book.id == id) {
-                    book.available = choice == 4;
-                    std::cout << (choice == 3 ? "Book issued.\n" : "Book returned.\n");
+                    if (choice == 3 && !book.available) {
+                        std::cout << "Book is already issued.\n";
+                    } else if (choice == 4 && book.available) {
+                        std::cout << "Book is already available.\n";
+                    } else {
+                        book.available = choice == 4;
+                        std::cout << (choice == 3 ? "Book issued.\n" : "Book returned.\n");
+                    }
                     found = true;
                     break;
                 }
