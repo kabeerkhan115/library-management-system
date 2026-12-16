@@ -37,6 +37,10 @@ int main() {
                 return 1;
             }
             std::cin.ignore(10000, '\n');
+            if (book.id <= 0) {
+                std::cout << "Book ID must be positive.\n";
+                continue;
+            }
 
             bool duplicateId = false;
             for (const Book& existing : books) {
