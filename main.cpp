@@ -6,6 +6,7 @@ struct Book {
     int id;
     std::string title;
     std::string author;
+    bool available = true;
 };
 
 int main() {
@@ -17,6 +18,8 @@ int main() {
                   << "1. Add a book\n"
                   << "2. Display all books\n"
                   << "3. Search a book by ID\n"
+                  << "4. Issue a book\n"
+                  << "5. Return a book\n"
                   << "0. Exit\n"
                   << "Choose an option: ";
 
@@ -59,7 +62,8 @@ int main() {
             } else {
                 for (const Book& book : books) {
                     std::cout << "ID: " << book.id << " | Title: " << book.title
-                              << " | Author: " << book.author << '\n';
+                              << " | Author: " << book.author << " | Status: "
+                              << (book.available ? "Available" : "Issued") << '\n';
                 }
             }
         } else if (choice == 3) {
@@ -75,7 +79,35 @@ int main() {
             for (const Book& book : books) {
                 if (book.id == id) {
                     std::cout << "ID: " << book.id << " | Title: " << book.title
-                              << " | Author: " << book.author << '\n';
+                              << " | Author: " << book.author << " | Status: "
+                              << (book.available ? "Available" : "Issued") << '\n';
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                std::cout << "Book not found.\n";
+            }
+        } else if (choice == 4 || choice == 5) {
+            int id = 0;
+            std::cout << "Enter book ID: ";
+            if (!(std::cin >> id)) {
+                std::cout << "Invalid book ID.\n";
+                return 1;
+            }
+            std::cin.ignore(10000, '\n');
+
+            bool found = false;
+            for (Book& book : books) {
+                if (book.id == id) {
+                    if (choice == 4 && !book.available) {
+                        std::cout << "Book is already issued.\n";
+                    } else if (choice == 5 && book.available) {
+                        std::cout << "Book is already available.\n";
+                    } else {
+                        book.available = choice == 5;
+                        std::cout << (choice == 4 ? "Book issued.\n" : "Book returned.\n");
+                    }
                     found = true;
                     break;
                 }
