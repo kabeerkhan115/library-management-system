@@ -6,6 +6,7 @@ struct Book {
     int id;
     std::string title;
     std::string author;
+    bool available = true;
 };
 
 int main() {
@@ -16,6 +17,8 @@ int main() {
         std::cout << "\nLibrary Manager\n"
                   << "1. Add a book\n"
                   << "2. Display all books\n"
+                  << "3. Issue a book\n"
+                  << "4. Return a book\n"
                   << "0. Exit\n"
                   << "Choose an option: ";
 
@@ -46,8 +49,30 @@ int main() {
             } else {
                 for (const Book& book : books) {
                     std::cout << "ID: " << book.id << " | Title: " << book.title
-                              << " | Author: " << book.author << '\n';
+                              << " | Author: " << book.author << " | Status: "
+                              << (book.available ? "Available" : "Issued") << '\n';
                 }
+            }
+        } else if (choice == 3 || choice == 4) {
+            int id = 0;
+            std::cout << "Enter book ID: ";
+            if (!(std::cin >> id)) {
+                std::cout << "Invalid book ID.\n";
+                return 1;
+            }
+            std::cin.ignore(10000, '\n');
+
+            bool found = false;
+            for (Book& book : books) {
+                if (book.id == id) {
+                    book.available = choice == 4;
+                    std::cout << (choice == 3 ? "Book issued.\n" : "Book returned.\n");
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                std::cout << "Book not found.\n";
             }
         } else if (choice != 0) {
             std::cout << "Invalid menu option.\n";
