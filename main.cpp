@@ -16,6 +16,7 @@ int main() {
         std::cout << "\nLibrary Manager\n"
                   << "1. Add a book\n"
                   << "2. Display all books\n"
+                  << "3. Search a book by ID\n"
                   << "0. Exit\n"
                   << "Choose an option: ";
 
@@ -34,6 +35,18 @@ int main() {
             }
             std::cin.ignore(10000, '\n');
 
+            bool duplicateId = false;
+            for (const Book& existing : books) {
+                if (existing.id == book.id) {
+                    duplicateId = true;
+                    break;
+                }
+            }
+            if (duplicateId) {
+                std::cout << "A book with that ID already exists.\n";
+                continue;
+            }
+
             std::cout << "Enter title: ";
             std::getline(std::cin, book.title);
             std::cout << "Enter author: ";
@@ -48,6 +61,27 @@ int main() {
                     std::cout << "ID: " << book.id << " | Title: " << book.title
                               << " | Author: " << book.author << '\n';
                 }
+            }
+        } else if (choice == 3) {
+            int id = 0;
+            std::cout << "Enter book ID to search: ";
+            if (!(std::cin >> id)) {
+                std::cout << "Invalid book ID.\n";
+                return 1;
+            }
+            std::cin.ignore(10000, '\n');
+
+            bool found = false;
+            for (const Book& book : books) {
+                if (book.id == id) {
+                    std::cout << "ID: " << book.id << " | Title: " << book.title
+                              << " | Author: " << book.author << '\n';
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                std::cout << "Book not found.\n";
             }
         } else if (choice != 0) {
             std::cout << "Invalid menu option.\n";
