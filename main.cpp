@@ -35,6 +35,18 @@ int main() {
             }
             std::cin.ignore(10000, '\n');
 
+            bool duplicateId = false;
+            for (const Book& existing : books) {
+                if (existing.id == book.id) {
+                    duplicateId = true;
+                    break;
+                }
+            }
+            if (duplicateId) {
+                std::cout << "A book with that ID already exists.\n";
+                continue;
+            }
+
             std::cout << "Enter title: ";
             std::getline(std::cin, book.title);
             std::cout << "Enter author: ";
