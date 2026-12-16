@@ -1,0 +1,59 @@
+#include <iostream>
+#include <string>
+#include <vector>
+
+struct Book {
+    int id;
+    std::string title;
+    std::string author;
+};
+
+int main() {
+    std::vector<Book> books;
+    int choice = 0;
+
+    do {
+        std::cout << "\nLibrary Manager\n"
+                  << "1. Add a book\n"
+                  << "2. Display all books\n"
+                  << "0. Exit\n"
+                  << "Choose an option: ";
+
+        if (!(std::cin >> choice)) {
+            std::cout << "Invalid input. Please enter a menu number.\n";
+            return 1;
+        }
+        std::cin.ignore(10000, '\n');
+
+        if (choice == 1) {
+            Book book{};
+            std::cout << "Enter book ID: ";
+            if (!(std::cin >> book.id)) {
+                std::cout << "Invalid book ID.\n";
+                return 1;
+            }
+            std::cin.ignore(10000, '\n');
+
+            std::cout << "Enter title: ";
+            std::getline(std::cin, book.title);
+            std::cout << "Enter author: ";
+            std::getline(std::cin, book.author);
+            books.push_back(book);
+            std::cout << "Book added.\n";
+        } else if (choice == 2) {
+            if (books.empty()) {
+                std::cout << "No books in the library.\n";
+            } else {
+                for (const Book& book : books) {
+                    std::cout << "ID: " << book.id << " | Title: " << book.title
+                              << " | Author: " << book.author << '\n';
+                }
+            }
+        } else if (choice != 0) {
+            std::cout << "Invalid menu option.\n";
+        }
+    } while (choice != 0);
+
+    std::cout << "Goodbye.\n";
+    return 0;
+}

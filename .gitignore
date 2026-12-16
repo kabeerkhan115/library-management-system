@@ -1,0 +1,14 @@
+# Compiled executables and object files
+*.exe
+*.out
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+
+# Build output
+/build/
+/dist/
